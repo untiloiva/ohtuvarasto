@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Warehouse manager</title>
+  </head>
+  <body>
+    <main>
+      <h1>Warehouse manager</h1>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <ul aria-live="polite">
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+
+      <section>
+        <h2>Create a warehouse</h2>
+        <form action="{{ url_for('create_warehouse') }}" method="post">
+          <label>Name <input name="name" required></label>
+          <label>Capacity <input name="capacity" type="number" min="0" step="any" required></label>
+          <button type="submit">Create warehouse</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Warehouses (smallest capacity first)</h2>
+        {% if warehouses %}
+          {% for warehouse in warehouses %}
+            <article>
+              <h3>{{ warehouse.name }}</h3>
+              <p>Capacity: {{ warehouse.capacity }}; used: {{ warehouse.used_capacity }}; remaining: {{ warehouse.capacity - warehouse.used_capacity }}</p>
+              <h4>Items</h4>
+              {% set items = items_by_warehouse.get(warehouse.id, []) %}
+              {% if items %}
+                <ul>
+                  {% for item in items %}
+                    <li>
+                      {{ item.name }} ({{ item.weight }})
+                      <form action="{{ url_for('remove_item', item_id=item.id) }}" method="post">
+                        <button type="submit">Remove</button>
+                      </form>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <p>No items yet.</p>
+              {% endif %}
+              <form action="{{ url_for('add_item', warehouse_id=warehouse.id) }}" method="post">
+                <label>Item name <input name="name" required></label>
+                <label>Weight <input name="weight" type="number" min="0" step="any" required></label>
+                <button type="submit">Add item</button>
+              </form>
+            </article>
+          {% endfor %}
+        {% else %}
+          <p>No warehouses created yet.</p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
