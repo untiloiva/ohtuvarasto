@@ -21,7 +21,7 @@
 
       <section>
         <h2>Create a warehouse</h2>
-        <form action="{{ url_for('create_warehouse') }}" method="post">
+        <form action="{{ url_for('warehouse.create_warehouse') }}" method="post">
           <label>Name <input name="name" required></label>
           <label>Capacity <input name="capacity" type="number" min="0" step="any" required></label>
           <button type="submit">Create warehouse</button>
@@ -42,7 +42,7 @@
                   {% for item in items %}
                     <li>
                       {{ item.name }} ({{ item.weight }})
-                      <form action="{{ url_for('remove_item', item_id=item.id) }}" method="post">
+                      <form action="{{ url_for('warehouse.remove_item', item_id=item.id) }}" method="post">
                         <button type="submit">Remove</button>
                       </form>
                     </li>
@@ -51,7 +51,7 @@
               {% else %}
                 <p>No items yet.</p>
               {% endif %}
-              <form action="{{ url_for('add_item', warehouse_id=warehouse.id) }}" method="post">
+              <form action="{{ url_for('warehouse.add_item', warehouse_id=warehouse.id) }}" method="post">
                 <label>Item name <input name="name" required></label>
                 <label>Weight <input name="weight" type="number" min="0" step="any" required></label>
                 <button type="submit">Add item</button>
